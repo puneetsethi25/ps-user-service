@@ -4,7 +4,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuthenticator } from '@aws-amplify/ui-react';
 import { fetchUserAttributes, signOut, fetchAuthSession } from 'aws-amplify/auth';
-import { Loader2, LogOut, User, Mail, Smartphone, Server } from 'lucide-react';
+import { Loader2, LogOut, User, Mail, Smartphone, Server, Code } from 'lucide-react';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -111,8 +111,8 @@ export default function ProfilePage() {
              <div className="flex items-center gap-4">
               <User className="h-5 w-5 text-muted-foreground" />
               <div className="flex-1">
-                <p className="text-sm font-medium text-muted-foreground">Username</p>
-                <p className="text-base font-semibold text-foreground">{user.username}</p>
+                <p className="text-sm font-medium text-muted-foreground">Full Name</p>
+                <p className="text-base font-semibold text-foreground">{`${attributes?.given_name} ${attributes?.family_name}`}</p>
               </div>
             </div>
             <Separator />
@@ -145,6 +145,21 @@ export default function ProfilePage() {
               {isApiLoading ? <Skeleton className="h-4 w-3/4" /> : <pre className="whitespace-pre-wrap">{apiResponse}</pre>}
             </div>
           </div>
+
+          <div className="space-y-2">
+            <h3 className="text-lg font-semibold flex items-center gap-2"><Code className="h-5 w-5 text-primary" /> Cognito User Data</h3>
+            <div className="rounded-md border bg-secondary/50 p-4 font-mono text-sm text-secondary-foreground">
+              {isLoading ? (
+                <>
+                  <Skeleton className="h-4 w-full mb-2" />
+                  <Skeleton className="h-4 w-3/4" />
+                </>
+              ) : (
+                <pre className="whitespace-pre-wrap">{JSON.stringify({ user, attributes }, null, 2)}</pre>
+              )}
+            </div>
+          </div>
+
         </CardContent>
         <CardFooter>
             <p className="text-xs text-muted-foreground text-center w-full">Session is automatically monitored for validity. You will be logged out if it expires.</p>
